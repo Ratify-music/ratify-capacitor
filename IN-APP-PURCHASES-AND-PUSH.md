@@ -9,8 +9,16 @@ Base44 secrets and the git-ignored `android/keystore.properties`.
 | | iOS app | Android app | Website |
 |---|---|---|---|
 | Credit packs, Premium, Live Host, 7-Credit Plan | Apple In-App Purchase (`StoreKitPlugin.swift`) | Google Play Billing (`PlayBillingPlugin.java`) | Stripe, unchanged |
+| Paid Live game entry ($1.29–$3.99) | Not offered: the join shows "Live games aren't available in the app yet" | Not offered (same) | Stripe, unchanged |
 | Push notifications | APNs | Firebase Cloud Messaging | — |
 | Apple Music | MusicKit framework (`NativeMusicKitPlugin.swift`) | MusicKit JS, with Apple's sign-in in a popup over the app (`MainActivity.openPopup`) | MusicKit JS |
+
+Live game entry fees fund a prize pool, and the App Store and Google Play don't
+allow paid-entry contests to be paid for inside an app (with their billing or
+with Stripe). So the apps leave the paid Live join out: `hidesPaidLiveJoin()`
+in `src/lib/nativePurchases.js` hides it on the join page, the Live tab and the
+open-game lists. Hosting, the Live Host subscription (in-app) and the website's
+Stripe entry are unchanged.
 
 The site picks the right path by itself (`src/lib/nativePurchases.js` and
 `src/lib/nativePush.js` in the Base44 repo). Every purchase is checked with
