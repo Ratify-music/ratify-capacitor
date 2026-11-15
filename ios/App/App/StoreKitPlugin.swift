@@ -15,13 +15,12 @@ import Capacitor
 ///     manageSubscriptions()                       -> {}
 ///     addListener('transactionUpdate', cb)        purchases that complete later (Ask to Buy, renewals)
 ///
-/// Products (App Store Connect, same ids on Google Play):
-///   ratify_credits_1 / ratify_credits_3  consumables (the packs the Credit Store
-///                                        shows; 5 / 11 / 24 are mapped too)
-///   subscription group "Ratify Membership", one tier at a time:
-///     ratify_live_host_monthly           level 1, includes Premium
-///     ratify_premium_monthly             level 2
-///     ratify_credit_plan_monthly         level 3, 7 credits a month
+/// Products (App Store Connect; Google Play uses the same ids in lowercase):
+///   ratifymoney2026, ratifymoney2026.3       consumables (1 and 3 credits)
+///   subscription group "Ratify Subscriptions", one tier at a time:
+///     ratifymoney2026.livehost               level 1, Live Host (includes Unlimited)
+///     ratifymoney2026.U                      level 2, Unlimited (Premium)
+///     ratifymoney2026.7credits               level 3, 7 credits a month
 ///
 /// Transactions are never finished here. The page sends each one to the
 /// verifyApplePurchase function, which reads it from Apple and grants the

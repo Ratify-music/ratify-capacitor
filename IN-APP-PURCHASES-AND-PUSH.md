@@ -24,20 +24,23 @@ Base44 functions: `startStorePurchase`, `verifyApplePurchase`,
 `registerPushDevice`, `sendPushForNotification`. New entities: `StorePurchase`,
 `PushDevice`. Workflow: "Send Push on New Notification".
 
-## Products (same ids on both stores)
+## Products
 
-| Product id | Type | Price | Grants |
-|---|---|---|---|
-| `ratify_credits_1` | Consumable / one-time | $1.19 | 1 Play Credit |
-| `ratify_credits_3` | Consumable / one-time | $3.49 | 3 Play Credits |
-| `ratify_credit_plan_monthly` | Auto-renewable, 1 month | $4.99 | 7-Credit Plan |
-| `ratify_premium_monthly` | Auto-renewable, 1 month | $9.99 | Ratify Premium |
-| `ratify_live_host_monthly` | Auto-renewable, 1 month | $39.99 | Live Host (includes Premium) |
+The App Store ids are the ones created in App Store Connect; Google Play only
+allows lowercase ids, so Play uses the same ids in lowercase.
 
-App Store: put the three subscriptions in ONE subscription group, "Ratify
-Membership", levels 1 Live Host, 2 Premium, 3 7-Credit Plan. A member then holds
-one at a time and upgrades are prorated by Apple. The Android app does the same
-on Google Play.
+| App Store id | Google Play id | Type | Price | Grants |
+|---|---|---|---|---|
+| `ratifymoney2026` | `ratifymoney2026` | Consumable / one-time | $1.19 | 1 Play Credit |
+| `ratifymoney2026.3` | `ratifymoney2026.3` | Consumable / one-time | $3.49 | 3 Play Credits |
+| `ratifymoney2026.7credits` | `ratifymoney2026.7credits` | Auto-renewable, 1 month | $4.99 | 7-Credit Plan |
+| `ratifymoney2026.U` | `ratifymoney2026.u` | Auto-renewable, 1 month | $9.99 | Unlimited (Premium) |
+| `ratifymoney2026.livehost` | `ratifymoney2026.livehost` | Auto-renewable, 1 month | $39.99 | Live Host (includes Unlimited) |
+
+App Store: the three subscriptions are in ONE subscription group, "Ratify
+Subscriptions", levels 1 Live Host, 2 Unlimited, 3 7-Credit Plan. A member
+holds one at a time and upgrades are prorated by Apple. The Android app does the
+same on Google Play.
 
 ## Setup checklist
 

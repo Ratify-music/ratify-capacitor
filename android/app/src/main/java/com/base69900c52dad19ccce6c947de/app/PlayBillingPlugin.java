@@ -46,9 +46,9 @@ import org.json.JSONException;
  *     manageSubscriptions()                     -> {}
  *     addListener('transactionUpdate', cb)      purchases that complete later (pending payments)
  *
- * Products (Play Console, same ids as the App Store):
- *   ratify_credits_1 / ratify_credits_3 ...   one-time products, consumed
- *   ratify_premium_monthly, ratify_live_host_monthly, ratify_credit_plan_monthly
+ * Products (Play Console; the App Store ids in lowercase):
+ *   ratifymoney2026, ratifymoney2026.3        one-time products (1 and 3 credits), consumed
+ *   ratifymoney2026.7credits, ratifymoney2026.u, ratifymoney2026.livehost
  *                                             subscriptions; buying one while
  *                                             holding another replaces it (an
  *                                             upgrade now, prorated; a downgrade
@@ -172,10 +172,10 @@ public class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListene
         );
     }
 
-    /** Live Host > Premium > 7-Credit Plan, as the App Store group's levels. */
+    /** Live Host > Unlimited (Premium) > 7-Credit Plan, as the App Store group's levels. */
     private static int rank(String productId) {
-        if (productId.contains("live_host")) return 3;
-        if (productId.contains("premium")) return 2;
+        if (productId.endsWith(".livehost")) return 3;
+        if (productId.endsWith(".u")) return 2;
         return 1;
     }
 
@@ -279,17 +279,18 @@ public class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListene
     @PluginMethod
     public void unfinishedTransactions(PluginCall call) {
         withBilling(call, () ->
-            queryAllPurchases(call, all -> {
-                JSArray list = new JSArray();
-                for (Purchase purchase : all) {
+            queryPurchases(call, ProductType.INAPP, oneTime ->
+                queryPurchases(call, ProductType.SUBS, subs -> {
+                    JSArray list = new JSArray();
                     // Every one-time purchase still listed is unconsumed;
                     // subscriptions only until acknowledged.
-                    if (!isSubscription(purchase) || !purchase.isAcknowledged()) {
-                        list.put(info(purchase));
+                    for (Purchase purchase : oneTime) list.put(info(purchase));
+                    for (Purchase purchase : subs) {
+                        if (!purchase.isAcknowledged()) list.put(info(purchase));
                     }
-                }
-                call.resolve(new JSObject().put("transactions", list));
-            })
+                    call.resolve(new JSObject().put("transactions", list));
+                })
+            )
         );
     }
 
@@ -302,22 +303,25 @@ public class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListene
             return;
         }
         withBilling(call, () ->
-            queryAllPurchases(call, all -> {
-                for (Purchase purchase : all) {
-                    if (!token.equals(purchase.getPurchaseToken())) continue;
-                    if (!isSubscription(purchase)) {
+            queryPurchases(call, ProductType.INAPP, oneTime -> {
+                for (Purchase purchase : oneTime) {
+                    if (token.equals(purchase.getPurchaseToken())) {
                         ConsumeParams params = ConsumeParams.newBuilder().setPurchaseToken(token).build();
                         billing.consumeAsync(params, (result, consumed) -> call.resolve());
                         return;
                     }
-                    if (!purchase.isAcknowledged()) {
-                        AcknowledgePurchaseParams params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build();
-                        billing.acknowledgePurchase(params, result -> call.resolve());
-                        return;
-                    }
                 }
-                // Unknown, or already consumed / acknowledged by the server.
-                call.resolve();
+                queryPurchases(call, ProductType.SUBS, subs -> {
+                    for (Purchase purchase : subs) {
+                        if (token.equals(purchase.getPurchaseToken()) && !purchase.isAcknowledged()) {
+                            AcknowledgePurchaseParams params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build();
+                            billing.acknowledgePurchase(params, result -> call.resolve());
+                            return;
+                        }
+                    }
+                    // Unknown, or already consumed / acknowledged by the server.
+                    call.resolve();
+                });
             })
         );
     }
@@ -447,14 +451,6 @@ public class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListene
             }
             then.accept(purchased);
         });
-    }
-
-    /** Ratify's subscription products all start with this; credit packs don't. */
-    private static boolean isSubscription(Purchase purchase) {
-        for (String id : purchase.getProducts()) {
-            if (id.endsWith("_monthly")) return true;
-        }
-        return false;
     }
 
     /** The plain base plan (no introductory offer), the one the site's prices describe. */
