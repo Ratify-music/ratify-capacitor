@@ -102,7 +102,7 @@ same on Google Play.
 - Android: `cd android && ./gradlew bundleRelease` →
   `app/build/outputs/bundle/release/app-release.aab`, signed with the upload key
   from `android/keystore.properties`. Raise `versionCode` each upload
-  (`-PratifyVersionCode=<n>`; Base44's live build is versionCode 2).
+  (`-PratifyVersionCode=<n>`; Base44's bundles go up to versionCode 10).
 - `./gradlew assembleDebug` builds "Ratify Dev" (`…app.dev`), which installs next
   to the store app for testing. Play Billing only works in builds installed
   from Google Play (internal testing track).

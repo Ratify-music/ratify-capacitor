@@ -9,9 +9,9 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Must be higher than any versionCode already uploaded to the Play listing
         // (Play Console → Test and release → App bundle explorer). Base44's own
-        // build is live as 2.133512.0 (Sep 2026).
+        // bundles go up to versionCode 10 (2.133512.0, Sep 2026).
         // Override without editing: ./gradlew bundleRelease -PratifyVersionCode=<n>
-        versionCode((project.findProperty('ratifyVersionCode') ?: '10') as int)
+        versionCode((project.findProperty('ratifyVersionCode') ?: '20') as int)
         versionName "3.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
