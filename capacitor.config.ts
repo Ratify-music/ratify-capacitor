@@ -20,6 +20,12 @@ import type { CapacitorConfig } from '@capacitor/cli';
  *     (src/lib/nativePurchases.js in the Base44 repo).
  *   - PushNotifications (Capacitor plugin): every in-app notification also
  *     arrives as a push (src/lib/nativePush.js).
+ *   - CapacitorBarcodeScanner (@capacitor/barcode-scanner, from iOS 3.2 /
+ *     Android 3.1): "Scan QR code" on the Join Game cards opens the phone's
+ *     own scanner to join a game (src/lib/qrScan.js). It needs Android
+ *     minSdk 26 and adds the CAMERA permission (camera marked optional).
+ *   - Haptics (@capacitor/haptics, same versions): light taps on button
+ *     presses and the celebration buzzes (src/lib/haptics.js).
  *   - Android: Apple Music sign-in in a popup window over the app
  *     (MainActivity.openPopup), where MusicKit JS hands the token back.
  *

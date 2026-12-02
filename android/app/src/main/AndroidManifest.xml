@@ -57,4 +57,10 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- The QR scanner (@capacitor/barcode-scanner) adds the CAMERA permission,
+         which would otherwise make Google Play hide the app from devices
+         without a camera. Scanning is optional: the code can be typed. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 </manifest>
