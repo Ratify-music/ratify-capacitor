@@ -306,6 +306,7 @@ final class ShellBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(NativeMusicKitPlugin())
         bridge?.registerPluginInstance(Base44AuthPlugin())
         bridge?.registerPluginInstance(StoreKitPlugin())
+        bridge?.registerPluginInstance(RatifyPhotosPlugin())
 
         // Added here, not in webViewConfiguration(for:): Capacitor replaces that
         // configuration's userContentController with its own right afterwards,

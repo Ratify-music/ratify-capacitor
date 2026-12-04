@@ -32,6 +32,8 @@
 	<string>Ratify Music uses the camera to scan a game's QR code so you can join it, and when you choose to take a photo for a ballot, banner or category image.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Ratify Music uses your location when you host a game, so players near you can find and join it.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Ratify Music saves your GOATED poster and game result cards to your photos when you tap Save.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Ratify Music uses your photo library when you choose an image to upload for a ballot, banner or category.</string>
 	<key>UIApplicationSceneManifest</key>

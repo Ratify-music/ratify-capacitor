@@ -24,6 +24,7 @@ change them, tell it not to remove the "native" parts:
 |---|---|
 | `src/lib/nativeMusicKit.js` | Talks to the app's Apple Music plugin |
 | `src/components/contexts/MusicKitContext.jsx` | Inside the app, Connect, Disconnect and Play must use the native plugin, not the web sign-in |
+| `src/lib/saveImage.js`, `src/components/game/SharePosterView.jsx` | Save puts a poster straight into the phone's photos, and the app buttons open the share sheet (Instagram, TikTok, Snapchat…) |
 | `base44/shared/origin.ts` | Must keep `ratifymusic.com` so Stripe returns to the right place |
 | `base44/functions/stripeWebhook`, `addCredits`, `processPremiumSubscription`, `processLiveHostSubscription` | Grant credits, Premium and Live Host after payment |
 

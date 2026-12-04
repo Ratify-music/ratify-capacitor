@@ -2,27 +2,27 @@
 // `npm run assets` hands them to capacitor-assets. Re-run it whenever the
 // client sends new artwork.
 //
-// Source: assets-source/ratify-black-base44.png is the icon the site itself
-// uses (favicon / apple-touch-icon in index.html, from media.base44.com),
-// 1024px with transparent corners around a round black-and-red badge.
+// Source: the globe badge from tools/badge.mjs (the client's logo of
+// 4 Dec 2026, cut out as a true circle).
 //
-// App Store icons must be opaque, so the badge is flattened onto the site's
-// #080808, which is also the launch screen and WebView colour.
+// App Store icons must be opaque. The badge fills the icon almost edge to
+// edge, as the client asked (no black space around the red circle); only the
+// corners that iOS rounds off show the site's #080808, which is also the
+// launch screen and WebView colour.
 import sharp from 'sharp';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
+import { badge, SURFACE } from './badge.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const source = path.join(root, 'assets-source', 'ratify-black-base44.png');
 const out = path.join(root, 'assets');
-const SURFACE = { r: 8, g: 8, b: 8, alpha: 1 };
 mkdirSync(out, { recursive: true });
 
-// Icon: the badge already sits inside its canvas with a margin, so keep it at
-// full size and only drop the alpha channel.
-await sharp(source)
-  .resize(1024, 1024)
+// Icon: a 1000px badge on 1024px, so the red rim keeps a hairline of margin
+// where the icon mask meets it in the middle of each side.
+await sharp({ create: { width: 1024, height: 1024, channels: 4, background: SURFACE } })
+  .composite([{ input: await badge(1000), gravity: 'center' }])
   .flatten({ background: SURFACE })
   .removeAlpha()
   .png()
@@ -31,10 +31,10 @@ await sharp(source)
 // Launch screen: the badge at 1100px in the middle of a 2732px square, the
 // size capacitor-assets expects. ShellViewController places its spinner
 // just below it (bottom edge at 50% + 20% of the height).
-const badge = await sharp(source).resize(1100, 1100).png().toBuffer();
+const splashBadge = await badge(1100);
 for (const name of ['splash.png', 'splash-dark.png']) {
   await sharp({ create: { width: 2732, height: 2732, channels: 4, background: SURFACE } })
-    .composite([{ input: badge, gravity: 'center' }])
+    .composite([{ input: splashBadge, gravity: 'center' }])
     .flatten({ background: SURFACE })
     .removeAlpha()
     .png()

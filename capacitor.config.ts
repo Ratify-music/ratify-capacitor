@@ -26,6 +26,12 @@ import type { CapacitorConfig } from '@capacitor/cli';
  *     minSdk 26 and adds the CAMERA permission (camera marked optional).
  *   - Haptics (@capacitor/haptics, same versions): light taps on button
  *     presses and the celebration buzzes (src/lib/haptics.js).
+ *   - Save & share pictures (from iOS 3.3 / Android 3.2): the GOATED poster and
+ *     the Leaderboard result posters. RatifyPhotos (local plugin) saves one
+ *     straight into Photos / the gallery; @capacitor/filesystem writes it to
+ *     the cache and @capacitor/share opens the share sheet for Instagram,
+ *     TikTok, Snapchat and the rest (src/lib/saveImage.js,
+ *     src/components/game/SharePosterView.jsx).
  *   - Android: Apple Music sign-in in a popup window over the app
  *     (MainActivity.openPopup), where MusicKit JS hands the token back.
  *

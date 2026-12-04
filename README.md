@@ -125,6 +125,11 @@ xcrun simctl launch --console-pty <device> com.base69900c52dad19ccce6c947de.app 
   and the colours.
 - `ios/App/App/NativeMusicKitPlugin.swift` is the MusicKit plugin.
 - `ios/App/App/Base44AuthPlugin.swift` is social sign-in and universal links.
+- `ios/App/App/RatifyPhotosPlugin.swift` and
+  `android/app/src/main/java/.../RatifyPhotosPlugin.java` save a picture
+  straight into Photos / the gallery (from iOS 3.3 / Android 3.2).
+- `tools/badge.mjs`, `tools/make-assets.mjs` and `tools/make-android-icons.mjs`
+  build every icon and launch screen from `assets-source/` (`npm run assets`).
 - `ios/App/App/ShellViewController.swift` is the WebView container, launch
   cover, progress bar and Stripe return.
 - `www/shell-bridge.js` is injected into the site. It makes `addListener`

@@ -71,6 +71,7 @@ public class MainActivity extends BridgeActivity {
         // covers packages; they must be registered before super.onCreate.
         registerPlugin(Base44AuthPlugin.class);
         registerPlugin(PlayBillingPlugin.class);
+        registerPlugin(RatifyPhotosPlugin.class);
 
         super.onCreate(savedInstanceState);
 
